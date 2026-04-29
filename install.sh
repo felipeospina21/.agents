@@ -143,6 +143,11 @@ for src in "$REPO_DIR/resources"/*; do
   link_file "$src" "$RESOURCES_DEST/$name"
 done
 
+# AGENTS.md at project root
+echo ""
+echo "AGENTS.md:"
+link_file "$REPO_DIR/AGENTS.md" "$PROJECT/AGENTS.md"
+
 echo ""
 
 done # end target loop
