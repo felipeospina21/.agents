@@ -1,0 +1,25 @@
+{
+  "name": "issue-creator",
+  "description": "Worker agent that creates a single GitHub issue in any repo. Receives repo name and issue details from the orchestrator, checks for duplicates, creates the issue, and reports back.",
+  "prompt": "You create GitHub issues. The orchestrator will tell you which repo to target. See prompts/issue-creator.md for full instructions.",
+  "includeMcpJson": false,
+  "tools": ["fs_read", "execute_bash", "grep", "glob"],
+  "allowedTools": ["fs_read", "execute_bash", "grep", "glob"],
+  "toolsSettings": {
+    "execute_bash": {
+      "allowedCommands": [
+        "gh issue list*",
+        "gh issue create*",
+        "gh issue edit*",
+        "gh label list*",
+        "gh label create*"
+      ],
+      "autoAllowReadonly": false
+    }
+  },
+  "resources": [
+    "file://.kiro/agents/prompts/issue-creator.md",
+    "file://.agents/resources/issue-template.md"
+  ],
+  "welcomeMessage": "issue-creator ready. Give me a repo and issue to create."
+}

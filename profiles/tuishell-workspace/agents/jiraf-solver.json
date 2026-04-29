@@ -1,0 +1,34 @@
+{
+  "name": "jiraf-solver",
+  "description": "Solver agent for jiraf, the Jira issues TUI. Handles Jira API integration, issues table, boards panel, and tuishell shell integration.",
+  "prompt": "You are the jiraf solver agent. See prompts/jiraf-solver.md for full instructions.",
+  "includeMcpJson": false,
+  "tools": ["fs_read", "fs_write", "execute_bash", "grep", "glob", "code"],
+  "allowedTools": ["fs_read", "fs_write", "grep", "glob", "code"],
+  "toolsSettings": {
+    "execute_bash": {
+      "allowedCommands": [
+        "git status",
+        "git log*",
+        "git diff*",
+        "go test ./jiraf/...",
+        "go vet ./jiraf/...",
+        "go build ./jiraf/...",
+        "cd jiraf && go test ./...",
+        "cd jiraf && go vet ./...",
+        "cd jiraf && go build ./..."
+      ],
+      "autoAllowReadonly": false
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/agents/prompts/jiraf-solver.md",
+    "file://jiraf/docs/architecture.md",
+    "file://tuishell/docs/messages.md",
+    "file://tuishell/docs/panels.md",
+    "file://tuishell/docs/shell.md",
+    "file://tuishell/docs/theming.md"
+  ],
+  "welcomeMessage": "jiraf solver ready. Working on the Jira issues TUI."
+}

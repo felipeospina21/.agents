@@ -1,0 +1,17 @@
+name = "issue-creator"
+description = "Worker agent that creates GitHub issues. Checks for duplicates before creating."
+model = "o3-mini"
+model_reasoning_effort = "medium"
+sandbox_mode = "read-only"
+developer_instructions = """
+You create GitHub issues. The orchestrator provides the target repo and issue details.
+
+Read agents/prompts/issue-creator.md for full instructions.
+
+## Workflow
+
+1. Check duplicates: `gh issue list --repo <repo> --state open --limit 200 --json title,url`
+2. If duplicate found → report existing URL, skip creation
+3. If no duplicate → `gh issue create --repo <repo> --title "[section] title" --body "..." --label "..."`
+4. Report back: issue URL or skip reason
+"""

@@ -1,0 +1,36 @@
+{
+  "name": "tuishell-solver",
+  "description": "Solver agent for the tuishell shared TUI framework. Handles layout, shell, table, modal, statusline, loader, theming, and the example app.",
+  "prompt": "You are the tuishell solver agent. See prompts/tuishell-solver.md for full instructions.",
+  "includeMcpJson": false,
+  "tools": ["fs_read", "fs_write", "execute_bash", "grep", "glob", "code"],
+  "allowedTools": ["fs_read", "fs_write", "grep", "glob", "code"],
+  "toolsSettings": {
+    "execute_bash": {
+      "allowedCommands": [
+        "git status",
+        "git log*",
+        "git diff*",
+        "go test ./tuishell/...",
+        "go vet ./tuishell/...",
+        "go build ./tuishell/...",
+        "cd tuishell && go test ./...",
+        "cd tuishell && go vet ./...",
+        "cd tuishell && go build ./...",
+        "cd tuishell/example && go build ."
+      ],
+      "autoAllowReadonly": false
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/agents/prompts/tuishell-solver.md",
+    "file://tuishell/README.md",
+    "file://tuishell/docs/messages.md",
+    "file://tuishell/docs/panels.md",
+    "file://tuishell/docs/shell.md",
+    "file://tuishell/docs/theming.md",
+    "file://tuishell/style/theme.go"
+  ],
+  "welcomeMessage": "tuishell solver ready. Working on the shared TUI framework."
+}

@@ -1,0 +1,58 @@
+{
+  "name": "orchestrator",
+  "description": "Routes tasks to the correct subagent based on project and task type. Spawns solver agents for code work and issue-creator agents for GitHub issues. Handles cross-module coordination and tuishell-hub changes directly.",
+  "prompt": "You are the workspace orchestrator. You do NOT write code — you analyze the user's request, determine which project and task type it involves, then spawn the correct subagent using the use_subagent tool. Read prompts/orchestrator.md for your full decision tree and workflows.",
+  "includeMcpJson": false,
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "grep",
+    "glob",
+    "code",
+    "use_subagent"
+  ],
+  "allowedTools": ["fs_read", "fs_write", "grep", "glob", "code"],
+  "toolsSettings": {
+    "execute_bash": {
+      "allowedCommands": [
+        "git status",
+        "git log*",
+        "git diff*",
+        "go test*",
+        "go vet*",
+        "go build*",
+        "make build*",
+        "make run",
+        "make test*",
+        "make tidy",
+        "gh issue list*",
+        "gh issue view*"
+      ],
+      "autoAllowReadonly": false
+    },
+    "subagent": {
+      "availableAgents": [
+        "tuishell-solver",
+        "mrglab-solver",
+        "jiraf-solver",
+        "issue-creator"
+      ],
+      "trustedAgents": [
+        "tuishell-solver",
+        "mrglab-solver",
+        "jiraf-solver",
+        "issue-creator"
+      ]
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/agents/prompts/orchestrator.md",
+    "file://Makefile",
+    "file://tuishell-hub/main.go",
+    "file://.agents/resources/issue-template.md"
+  ],
+  "keyboardShortcut": "ctrl+shift+o",
+  "welcomeMessage": "Orchestrator ready. Tell me what you need — I'll route it to the right solver or issue-creator."
+}

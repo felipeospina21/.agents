@@ -1,0 +1,37 @@
+{
+  "name": "mrglab-solver",
+  "description": "Solver agent for mrglab, the GitLab merge requests TUI. Handles GitLab API integration, MR components, details panel, and tuishell shell integration.",
+  "prompt": "You are the mrglab solver agent. See prompts/mrglab-solver.md for full instructions.",
+  "includeMcpJson": false,
+  "tools": ["fs_read", "fs_write", "execute_bash", "grep", "glob", "code"],
+  "allowedTools": ["fs_read", "fs_write", "grep", "glob", "code"],
+  "toolsSettings": {
+    "execute_bash": {
+      "allowedCommands": [
+        "git status",
+        "git log*",
+        "git diff*",
+        "go test ./mrglab/...",
+        "go vet ./mrglab/...",
+        "go build ./mrglab/...",
+        "cd mrglab && go test ./...",
+        "cd mrglab && go vet ./...",
+        "cd mrglab && go build ./..."
+      ],
+      "autoAllowReadonly": false
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/agents/prompts/mrglab-solver.md",
+    "skill://mrglab/.agents/skills/project-architecture/SKILL.md",
+    "skill://mrglab/.agents/skills/implement-feature/SKILL.md",
+    "skill://mrglab/.agents/skills/review-guidelines/SKILL.md",
+    "file://mrglab/docs/changes-summary.md",
+    "file://tuishell/docs/messages.md",
+    "file://tuishell/docs/panels.md",
+    "file://tuishell/docs/shell.md",
+    "file://tuishell/docs/theming.md"
+  ],
+  "welcomeMessage": "mrglab solver ready. Working on the GitLab merge requests TUI."
+}
