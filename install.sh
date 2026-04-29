@@ -4,8 +4,8 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 usage() {
-  echo "Usage: $0 <project-path> <target>"
-  echo "       $0 --uninstall <project-path> <target>"
+  echo "Usage: $0 <project-path> <target> [target...]"
+  echo "       $0 --uninstall <project-path> <target> [target...]"
   echo ""
   echo "Targets: kiro, codex, gemini"
   exit 1
@@ -20,9 +20,12 @@ fi
 [[ $# -lt 2 ]] && usage
 
 PROJECT="$(cd "$1" && pwd)"
-TARGET="$2"
+shift
+TARGETS=("$@")
 
-# --- Target-specific paths ---
+# --- Process each target ---
+
+for TARGET in "${TARGETS[@]}"; do
 
 case "$TARGET" in
   kiro)
@@ -98,9 +101,9 @@ link_dir() {
 # --- Install/Uninstall ---
 
 if $UNINSTALL; then
-  echo "Uninstalling target '$TARGET' from $PROJECT"
+  echo "==> Uninstalling target '$TARGET' from $PROJECT"
 else
-  echo "Installing target '$TARGET' into $PROJECT"
+  echo "==> Installing target '$TARGET' into $PROJECT"
 fi
 
 # Agents (target-specific configs)
@@ -141,8 +144,11 @@ for src in "$REPO_DIR/resources"/*; do
 done
 
 echo ""
+
+done # end target loop
+
 if $UNINSTALL; then
-  echo "Done. Removed symlinks for target '$TARGET'."
+  echo "Done. Removed symlinks for target(s): ${TARGETS[*]}"
 else
-  echo "Done. All files symlinked for target '$TARGET'."
+  echo "Done. All files symlinked for target(s): ${TARGETS[*]}"
 fi
