@@ -5,15 +5,15 @@ Portable AI agent configurations, skills, and resources. Symlinked into projects
 ## Install
 
 ```bash
-./install.sh <project-path> <target>
+./install.sh <project-path> <target> [target...]
 ```
 
-Targets: `kiro`, `codex`, `gemini` (placeholder)
+Targets: `kiro`, `codex`, `gemini`
 
 ## Uninstall
 
 ```bash
-./install.sh --uninstall <project-path> <target>
+./install.sh --uninstall <project-path> <target> [target...]
 ```
 
 ## Structure
@@ -48,4 +48,4 @@ Shared prompts are always linked to `<agents-dest>/prompts/`.
 
 ## Templated solver prompt
 
-`agents/prompts/solver.md` uses placeholders (`{{MODULE_NAME}}`, `{{MODULE_STRUCTURE}}`, etc.) that the orchestrator fills when spawning a solver for a specific module. The old per-module solver prompts remain in `profiles/tuishell-workspace/agents/prompts/` for reference.
+`agents/prompts/solver.md` uses placeholders (`{{MODULE_NAME}}`, `{{MODULE_STRUCTURE}}`, etc.) that the orchestrator fills when spawning a solver for a specific module. The per-module solver prompts (`mrglab-solver.md`, `jiraf-solver.md`, `tuishell-solver.md`) remain in `agents/prompts/` for reference.
